@@ -36,10 +36,10 @@ jobs:
         run: npm run build && cp -r build github-pages
         env:
           GITHUB_ORG: wclemence
-          GITHUB_PROJECT: my-dso-blog-test-repo
-          BASE_URL: /my-dso-blog-test-repo/
+          GITHUB_PROJECT: my-dso-blog
+          BASE_URL: /my-dso-blog/
           DEPLOYMENT_URL: https://wclemence.github.io
-          GIT_REPOSITORY_URL: https://github.com/wclemence/my-dso-blog-test-repo
+          GIT_REPOSITORY_URL: https://github.com/wclemence/my-dso-blog
 
       - name: Upload Build Artifact
         uses: actions/upload-pages-artifact@v5
