@@ -7,7 +7,7 @@ dotenvconfig();
 
 /* TODO: change to read configuration from environment */
 const blogEnabled = Boolean(process.env.BLOG_ENABLED === 'true')
-const gitRepositoryUrl = process.env.GIT_REPOSITORY_URL ?? "https://wclemence.github.io/my-dso-blog-test-repo/"
+const gitRepositoryUrl = process.env.GIT_REPOSITORY_URL ?? "https://wclemence.github.io/my-dso-blog/"
 const config: Config = {
   title: 'Lerntagebuch/Portfolio Clemence Wandji',
   tagline: 'Clemence Wandji DevSecOps Engine with a passion for learning and sharing knowledge',
@@ -17,12 +17,12 @@ const config: Config = {
   url: process.env.DEPLOYMENT_URL ?? "https://wclemence.github.io",
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: process.env.BASE_URL ?? "/my-dso-blog-test-repo/",
+  baseUrl: process.env.BASE_URL ?? "/my-dso-blog/",
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: process.env.GITHUB_ORG ?? 'wclemence', // Usually your GitHub org/user name.
-  projectName: process.env.GITHUB_PROJECT ?? 'my-dso-blog-test-repo', // Usually your repo name.
+  projectName: process.env.GITHUB_PROJECT ?? 'my-dso-blog', // Usually your repo name.
 
   deploymentBranch: process.env.DEPLOYMENT_BRANCH,
 
