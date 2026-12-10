@@ -2,15 +2,31 @@
 
 This document explains how to configure your V-server to use SSH key authentication
 
+## Table of Contents
 
-## Prerequisites
+- [V Server setup](#v-server-setup)
+  - [Table of Contents](#table-of-contents)
+  - [Quickstart](#quickstart)
+    - [Prerequisites](#prerequisites)  
+  - [Setup Steps](#setup-steps)
+    - [Create SSH-Key](#create-SSH-Key)
+    - [Add ssh Public Key to authorized_keys](#add-ssh-Public-Key-to-authorized_keys)
+    - [Deactivate password login](#deactivate-password-login)
+    - [Install NGINX](#install-NGINX)
+    - [Add configuration of NGINX](#add-configuration-of-NGINX)
+    - [Git config in server](#git-config-in-server)
+
+
+## Quickstart
+### Prerequisites
 
 - [Node.js](https://nodejs.org/) (v24 or later recommended)
-- [Docker](https://www.docker.com/products/docker-desktop) (only required if [deploying using NGINX](#deploying-using-nginx))
+- Acces data for a Virtual machine (Username, IP Adress, Password)
 
-## Description
 
-# Create SSH-Key
+## Setup Steps
+
+### Create SSH-Key
 
 1. Generate a SSH key
 
@@ -36,7 +52,7 @@ ls ~/.ssh/... (your file phath)
 ssh yourUsername@yourIPAdress
 ```
 
-# Add ssh Public Key to authorized_keys
+### Add ssh Public Key to authorized_keys
 
 1. Add ssh Public key with ssh_copy-id
 
@@ -51,7 +67,7 @@ ssh -i ~/.ssh/da/demo_ed25519(the location of your SSH Key) YourUserName@IPAdres
 ```
   
 
-# Deactivate password login 
+### Deactivate password login 
 
 1. adjust the configuration under '/etc/ssh/ssh_config'
 
@@ -75,7 +91,7 @@ or in Window
 ssh -i "$env:USERPROFILE\.ssh\key-ordner-vm\demo_ed25519" clemence-wandji@5.75.188.1
 ```
 
-# Install NGINX
+### Install NGINX
 
 1. Packages update in Terminal 
 
@@ -95,7 +111,7 @@ sudo apt install nginx -y
 systemctl status nginx.service
 ```
 
-# Add configuration of NGINX
+### Add configuration of NGINX
 
 1. create new fiile `alternate-index.html´ in the lcation \var\www\alternatives
 
@@ -175,7 +191,7 @@ sudo systemctl status nginx.service
 Check the changes in Webbrowser.
 
 
-# Git config in server
+### Git config in server
 
 1. update all packages
 
