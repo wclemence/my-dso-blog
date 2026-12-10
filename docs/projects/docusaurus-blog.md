@@ -1,24 +1,44 @@
-## Blog Template Configuration
+# Blog Template Configuration
 
 This document explains how to configure the Docusaurus blog template in docusaurus.config.ts after creating your own GitHub repository.
 
+
 ## Table of Contents
 
-import GithubLinkAdmonition from '@site/src/components/GithubLinkAdmonition';
+- [Blog Template Configuration](#blog-Template-Configuration)
+  - [Table of Contents](#table-of-contents)
+  - [Quickstart](#quickstart)
+    - [Prerequisites](#prerequisites)
+    - [Installation](#installation)
+  - [Configuration Steps](#configuration-Steps)
+    
 
-<GithubLinkAdmonition link="https://github.com/spmse/dev-blog-template" 
+## Quickstart
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v24 or later recommended)
+- [Git](https://git-scm.com/install/)
+
+Import GithubLinkAdmonition from '@site/src/components/GithubLinkAdmonition';
+
+<GithubLinkAdmonition link="https://github.com/wclemence/my-dso-blog.git" 
 title="GitHub Tip" 
 type="tip">
 
     Check out this repository to explore the original template and its implementation. 
 </GithubLinkAdmonition>
 
-## Quickstart
-### Description
+### Installation
+
+1. Create your own repository base on this repository `https://github.com/wclemence/my-dso-blog.git`
+2. Clone your repository by running `git clone "YourGitUrlRepo" `
+3. Install dependencies with `npm install`
+4. Start the development server with `npm start`
 
 After creating and cloning your own repository on GitHub, you can customize the template by following the steps below.
 
-#### Configuration Steps
+## Configuration Steps
 
 1. Customize the website title
 
