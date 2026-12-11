@@ -1,29 +1,23 @@
-
 name: Deploy to GitHub Pages
 
 on:
   workflow_call:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-
-# GitHub Actions permissions
-permissions:
+  permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   build:
     name: Build Docusaurus
     runs-on: ubuntu-latest
-
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-
       - uses: actions/setup-node@v7
         with:
           node-version: 26
@@ -40,6 +34,12 @@ jobs:
 
       - name: Build website
         run: npm run build && cp -r build github-pages
+        env:
+          GITHUB_ORG: wclemence
+          GITHUB_PROJECT: my-dso-blog
+          BASE_URL: /my-dso-blog/
+          DEPLOYMENT_URL: https://wclemence.github.io
+          GIT_REPOSITORY_URL: https://github.com/wclemence/my-dso-blog
 
       - name: Upload Build Artifact
         uses: actions/upload-pages-artifact@v5
@@ -49,15 +49,14 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: build
+    if: ${{  github.ref_name == github.event.repository.default_branch }}
 
-    if: github.ref_name == github.event.repository.default_branch
-
+    # Deploy to the github-pages environment
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
     runs-on: ubuntu-latest
-
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
