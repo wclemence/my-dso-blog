@@ -58,13 +58,13 @@ ssh <yourUsername>@<yourIPAdress>
 1. Add ssh Public key with ssh_copy-id
 
 ``` 
-ssh-copy-id -i <your Path to the Public key> <username>@<IPAdress>
+ssh-copy-id -i <path-to-public-key> <username>@<ip-adress>
 ```
 
 2. Test connection without password 
 
 ```
-ssh -i <Path to the key> <yourUsername>@<yourIPAdress>
+ssh -i <path-to-private-key> <username>@<ip-adress>
 ```
   
 
@@ -83,7 +83,7 @@ save and exit
 
 Test connection without password
 ```
-ssh -i <Path to SSH Key> <YourUserName>@<IPAdress>
+ssh -i <path-to-private-key> <username>@<ip-adress>
 ```
 
 
