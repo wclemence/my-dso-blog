@@ -20,8 +20,9 @@ This document explains how to configure your V-server to use SSH key authenticat
 ## Quickstart
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v24 or later recommended)
 - Acces data for a Virtual machine (Username, IP Adress, Password)
+- Git and Github account
+
 
 
 ## Setup Steps
@@ -43,13 +44,13 @@ you can use default file or set the file where you want to save the key.
 Use this command to check.
 
 ```
-ls ~/.ssh/... (your file phath)
+ls ~/.ssh/
 ```
 
 3. Connect to the server with your Password
 
 ```
-ssh yourUsername@yourIPAdress
+ssh <yourUsername>@<yourIPAdress>
 ```
 
 ### Add ssh Public Key to authorized_keys
@@ -57,13 +58,13 @@ ssh yourUsername@yourIPAdress
 1. Add ssh Public key with ssh_copy-id
 
 ``` 
-ssh-copy-id -i ~/.ssh/da/demo_ed25519.pub username@IPAdress
+ssh-copy-id -i <your Path to the Public key> <username>@<IPAdress>
 ```
 
 2. Test connection without password 
 
 ```
-ssh -i ~/.ssh/da/demo_ed25519(the location of your SSH Key) YourUserName@IPAdress
+ssh -i <Path to the key> <yourUsername>@<yourIPAdress>
 ```
   
 
@@ -82,14 +83,9 @@ save and exit
 
 Test connection without password
 ```
-ssh -i ~/.ssh/da/demo_ed25519(the location of your SSH Key) YourUserName@IPAdress
+ssh -i <Path to SSH Key> <YourUserName>@<IPAdress>
 ```
 
-or in Window
-
-```
-ssh -i "$env:USERPROFILE\.ssh\key-ordner-vm\demo_ed25519" clemence-wandji@5.75.188.1
-```
 
 ### Install NGINX
 
@@ -113,7 +109,7 @@ systemctl status nginx.service
 
 ### Add configuration of NGINX
 
-1. create new fiile `alternate-index.html´ in the lcation \var\www\alternatives
+1. create new file `alternate-index.html´ in the location /var/www/alternatives
 
 ```
  sudo mkdir /var/www/alternatives
@@ -122,7 +118,7 @@ systemctl status nginx.service
 2. Create file `alternate-index.html´
 
 ```
-sudo touch /var/www/alternatives/alternate-index-html
+sudo touch /var/www/alternatives/alternate-index.html
 ```
 
 3. Check the File if this was created
